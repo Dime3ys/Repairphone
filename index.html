@@ -4274,6 +4274,23 @@ ${branchMissing ? `<span class="badge admin-branch-warn admin-only" title="Фи�
       sessionStorage.setItem(STORAGE_KEY, "1");
     }
 
+    // Автоматическая смена текста по дате
+    const now = new Date();
+    const month = now.getMonth(); // 0 = январь, 11 = декабрь
+    const day = now.getDate();
+    const titleEl = document.getElementById("nyGlassTitle");
+
+    if (month === 0 && day >= 1 && day <= 7) {
+      // С 1 по 7 января включительно
+      titleEl.textContent = "С Новым 2027 годом!";
+    } else if (month === 11) {
+      // В декабре
+      titleEl.textContent = "С наступающим 2027 годом!";
+    } else {
+      // В остальные дни (после 7 января) окно не показываем
+      return;
+    }
+
     if (!sessionStorage.getItem(STORAGE_KEY)) {
       setTimeout(() => {
         overlay.classList.add("is-visible");
