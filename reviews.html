@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Repair Phone — Карты и отзывы</title>
+  <meta name="theme-color" content="#060608" />
+  <link rel="icon" type="image/jpeg" href="logo.jpg" />
+  <style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    min-height: 100vh;
+    background-color: #060608;
+    background-image:
+      radial-gradient(ellipse 90% 55% at 15% -10%, rgba(161, 161, 170, 0.2), transparent 58%),
+      radial-gradient(ellipse 75% 50% at 88% 12%, rgba(228, 228, 231, 0.12), transparent 52%),
+      radial-gradient(ellipse 70% 45% at 50% 100%, rgba(113, 113, 122, 0.14), transparent 60%);
+    color: #f5f5f7;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .wrap {
+    width: 100%;
+    max-width: 430px;
+    background: linear-gradient(160deg, rgba(32, 32, 39, 0.72) 0%, rgba(14, 14, 18, 0.82) 100%);
+    backdrop-filter: blur(22px) saturate(135%);
+    -webkit-backdrop-filter: blur(22px) saturate(135%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 26px;
+    padding: 30px 22px 24px;
+    text-align: center;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px rgba(0, 0, 0, 0.6);
+    animation: hubIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .logo-ring {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 28px rgba(228, 228, 231, 0.16), 0 10px 24px rgba(0, 0, 0, 0.55);
+  }
+  .logo-ring img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .brand-title { font-size: 27px; font-weight: 800; letter-spacing: -0.02em; color: #ffffff; line-height: 1.1; }
+  .brand-sub { font-size: 11px; color: #d4d4d8; margin-top: 6px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.85; }
+  .page-label {
+    display: inline-block;
+    margin-top: 16px;
+    margin-bottom: 18px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #e4e4e7;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .list { display: flex; flex-direction: column; gap: 10px; }
+  .item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 14px 16px;
+    text-align: left;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  }
+  .item.primary {
+    background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+    color: #09090b;
+    border-color: #ffffff;
+    box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14);
+  }
+  .item.primary:hover { filter: brightness(1.04); }
+  .item.primary .sub { color: #52525b; }
+  .item.gis { border-color: rgba(74, 222, 128, 0.35); }
+  .item.gis:hover { border-color: rgba(74, 222, 128, 0.7); background: rgba(74, 222, 128, 0.09); }
+  .item-main { display: flex; flex-direction: column; gap: 2px; }
+  .title { font-size: 15px; font-weight: 700; }
+  .sub { font-size: 12px; color: #a1a1aa; }
+  .arrow { font-size: 18px; opacity: 0.75; }
+  .footer { margin-top: 22px; font-size: 11px; color: #71717a; line-height: 1.55; }
+  .footer a { color: #d4d4d8; text-decoration: none; font-weight: 600; }
+  .footer a:hover { color: #ffffff; }
+  @keyframes hubIn {
+    from { opacity: 0; transform: translateY(12px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wrap { animation: none; }
+    .item { transition: none; }
+  }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="logo-ring"><img src="logo.jpg" alt="Repair Phone" /></div>
+    <div class="brand-title">Repair Phone</div>
+    <div class="brand-sub">сервисный центр</div>
+    <div class="page-label">Карты и отзывы · выберите филиал</div>
+    <nav class="list" aria-label="Филиалы на Яндекс Картах и в 2ГИС">
+      <a class="item primary" href="https://yandex.ru/maps/org/repair_phone/43927323325?si=dime3ys" target="_blank" rel="noopener noreferrer">
+        <div class="item-main">
+          <span class="title">ул. Донбасская, 8</span>
+          <span class="sub">Яндекс Карты · 8-912-216-26-06</span>
+        </div>
+        <span class="arrow">★</span>
+      </a>
+      <a class="item" href="https://yandex.ru/maps/org/repair_phone/73810356156?si=dime3ys" target="_blank" rel="noopener noreferrer">
+        <div class="item-main">
+          <span class="title">ул. Ильича, 28</span>
+          <span class="sub">Яндекс Карты · 8-912-654-90-09</span>
+        </div>
+        <span class="arrow">★</span>
+      </a>
+      <a class="item" href="https://yandex.ru/maps/org/repair_phone/176778619005?si=dime3ys" target="_blank" rel="noopener noreferrer">
+        <div class="item-main">
+          <span class="title">ул. Бакинских Комиссаров, 100</span>
+          <span class="sub">Яндекс Карты · 8-982-754-70-01</span>
+        </div>
+        <span class="arrow">★</span>
+      </a>
+      <a class="item gis" href="https://2gis.ru/ekaterinburg/branches/70000001032808764?m=60.61642%2C56.839983%2F10.44" target="_blank" rel="noopener noreferrer">
+        <div class="item-main">
+          <span class="title">2ГИС — все филиалы</span>
+          <span class="sub">Карты, маршруты и отзывы</span>
+        </div>
+        <span class="arrow">★</span>
+      </a>
+      <a class="item" href="./">
+        <div class="item-main">
+          <span class="title">Онлайн-каталог</span>
+          <span class="sub">Запчасти и техника в наличии</span>
+        </div>
+        <span class="arrow">→</span>
+      </a>
+    </nav>
+    <div class="footer">
+      Спасибо за ваш отзыв — это помогает нам становиться лучше!<br/>
+      <a href="links.html">← Соцсети и магазин</a>
+    </div>
+  </main>
+</body>
+</html>
