@@ -2045,7 +2045,88 @@
       .card, .sheet-modal, .contact-modal, .share-modal, .sheet { animation: none !important; }
       .card, .thumb-wrap img, .hdr-pill, .btn, .branch-link, .info-link { transition: none !important; }
     }
-  </style>
+  
+    /* === ПРАЗДНИЧНЫЙ ГРАФИК === */
+    .holiday-banner {
+      max-width: 1200px;
+      margin: 12px auto 0;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 20, 38, 0.94), rgba(32, 26, 56, 0.94));
+      border: 1px solid rgba(99, 102, 241, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      color: #f4f4f5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 18px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      position: relative;
+      z-index: 20;
+    }
+    .holiday-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.2px;
+      color: #ffffff;
+    }
+    .holiday-banner-icon {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .holiday-banner-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .holiday-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e4e4e7;
+      white-space: nowrap;
+    }
+    .holiday-pill.off {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+    .holiday-pill.short {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
+    }
+    .holiday-pill.normal {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+    @media (max-width: 720px) {
+      .holiday-banner {
+        margin: 10px 10px 0;
+        padding: 12px 14px;
+      }
+      .holiday-banner-left {
+        font-size: 13px;
+      }
+      .holiday-pill {
+        font-size: 11.5px;
+        padding: 4px 9px;
+      }
+    }
+</style>
   <!-- Yandex.Metrika counter -->
   <script type="text/javascript">
     (function(m,e,t,r,i,k,a){
@@ -2066,6 +2147,19 @@
   <!-- /Yandex.Metrika counter -->
 </head>
 <body>
+  <div class="holiday-banner" role="region" aria-label="График работы в праздничные дни">
+    <div class="holiday-banner-left">
+      <span class="holiday-banner-icon" aria-hidden="true">🎄</span>
+      <span>С Новым годом! График работы в праздники:</span>
+    </div>
+    <div class="holiday-banner-pills">
+      <span class="holiday-pill off">1, 2, 3 янв — выходной</span>
+      <span class="holiday-pill short">4, 5, 6 янв — до 19:00</span>
+      <span class="holiday-pill off">7 янв — выходной</span>
+      <span class="holiday-pill normal">С 8 янв — обычный график</span>
+    </div>
+  </div>
+
   <div class="header">
     <div class="header-top">
       <div class="header-left">
