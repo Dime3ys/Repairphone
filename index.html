@@ -2157,6 +2157,7 @@
       <span class="holiday-pill short">4, 5, 6 янв — до 19:00</span>
       <span class="holiday-pill off">7 янв — выходной</span>
       <span class="holiday-pill normal">С 8 янв — обычный график</span>
+      <span class="holiday-pill">Заявки в TG/MAX — без выходных</span>
     </div>
   </div>
 
@@ -3864,21 +3865,42 @@ ${branchMissing ? `<span class="badge admin-branch-warn admin-only" title="Фи�
     function updateOpenStatus() {
       const el = document.getElementById("openStatus");
       if (!el) return;
+      const now = new Date();
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "Asia/Yekaterinburg",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
         weekday: "short",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
-      }).formatToParts(new Date());
+      }).formatToParts(now);
       const getPart = type => parts.find(p => p.type === type)?.value || "";
+      const year = getPart("year");
+      const month = getPart("month");
+      const day = getPart("day");
+      const isoDate = `${year}-${month}-${day}`;
       const weekday = getPart("weekday");
       const hour = Number(getPart("hour")) % 24;
       const minute = Number(getPart("minute"));
       const mins = hour * 60 + minute;
+
+      const closedDates = new Set(["2027-01-01", "2027-01-02", "2027-01-03", "2027-01-07"]);
+      const shortDates = new Set(["2027-01-04", "2027-01-05", "2027-01-06"]);
+
+      if (closedDates.has(isoDate)) {
+        el.textContent = "Выходной · заявки в TG/MAX";
+        el.style.color = "#fca5a5";
+        el.style.background = "rgba(239, 68, 68, 0.14)";
+        el.style.borderColor = "rgba(239, 68, 68, 0.35)";
+        return;
+      }
+
+      const isShortHoliday = shortDates.has(isoDate);
       const isWeekend = weekday === "Sat" || weekday === "Sun";
       const openMins = 11 * 60;
-      const closeMins = isWeekend ? 19 * 60 : 20 * 60;
+      const closeMins = (isShortHoliday || isWeekend) ? 19 * 60 : 20 * 60;
       const isOpen = mins >= openMins && mins < closeMins;
 
       if (isOpen) {
@@ -3889,7 +3911,7 @@ ${branchMissing ? `<span class="badge admin-branch-warn admin-only" title="Фи�
           el.style.background = "rgba(234, 179, 8, 0.14)";
           el.style.borderColor = "rgba(234, 179, 8, 0.4)";
         } else {
-          el.textContent = "Открыто сейчас";
+          el.textContent = isShortHoliday ? "Открыто (до 19:00)" : "Открыто сейчас";
           el.style.color = "#86efac";
           el.style.background = "rgba(34, 197, 94, 0.14)";
           el.style.borderColor = "rgba(34, 197, 94, 0.35)";
@@ -3902,7 +3924,7 @@ ${branchMissing ? `<span class="badge admin-branch-warn admin-only" title="Фи�
           el.style.background = "rgba(234, 179, 8, 0.14)";
           el.style.borderColor = "rgba(234, 179, 8, 0.4)";
         } else {
-          el.textContent = "Сейчас закрыто";
+          el.textContent = isShortHoliday ? "Закрыто · работаем до 19:00" : "Сейчас закрыто";
           el.style.color = "#fca5a5";
           el.style.background = "rgba(239, 68, 68, 0.14)";
           el.style.borderColor = "rgba(239, 68, 68, 0.35)";
